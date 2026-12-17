@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Печать QR-этикеток</title>
+	<style>
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			padding: 24px;
+			background: #f3f4f6;
+			color: #17202a;
+			font: 16px/1.45 Arial, sans-serif;
+		}
+		main {
+			max-width: 680px;
+			margin: 0 auto;
+			padding: 26px;
+			background: white;
+			border-radius: 12px;
+			box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+		}
+		h1 { margin: 0 0 22px; font-size: 25px; }
+		label { display: block; margin: 15px 0; font-weight: 600; }
+		input {
+			display: block;
+			width: 100%;
+			margin-top: 6px;
+			padding: 10px 12px;
+			border: 1px solid #b8bec7;
+			border-radius: 6px;
+			font: inherit;
+			font-weight: 400;
+		}
+		.row {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 14px;
+		}
+		button {
+			padding: 11px 28px;
+			border: 0;
+			border-radius: 6px;
+			background: #1769d2;
+			color: white;
+			font: inherit;
+			font-weight: 700;
+			cursor: pointer;
+		}
+		button:hover { background: #1258b0; }
+		.error {
+			margin-bottom: 18px;
+			padding: 12px;
+			border: 1px solid #e39a9a;
+			border-radius: 6px;
+			background: #fff0f0;
+			color: #9b2020;
+		}
+		.hint {
+			margin-top: 22px;
+			padding-top: 16px;
+			border-top: 1px solid #e1e4e8;
+			color: #56606c;
+			font-size: 14px;
+		}
+		code { color: #17202a; }
+		@media (max-width: 520px) {
+			body { padding: 10px; }
+			main { padding: 18px; }
+			.row { grid-template-columns: 1fr; gap: 0; }
+		}
+	</style>
+</head>
+<body>
+<main>
+	<h1>Печать QR-этикеток</h1>
+
+	{{if .Error}}
+		<div class="error" role="alert">{{.Error}}</div>
+	{{end}}
+
+	<form method="post" action="/print">
+		<div class="row">
+			<label>
+				Ширина этикетки, мм
+				<input type="number" name="width"
+					min="20" max="200" step="0.1"
+					value="{{.Values.Width}}" required>
+			</label>
+
+			<label>
+				Высота этикетки, мм
+				<input type="number" name="height"
+					min="8" max="100" step="0.1"
+					value="{{.Values.Height}}" required>
+			</label>
+		</div>
+
+		<label>
+			Номер материала
+			<input type="text" name="material"
+				value="{{.Values.Material}}"
+				maxlength="100"
+				autocomplete="off"
+				placeholder="BN94-13828G"
+				required>
+		</label>
+
+		<div class="row">
+			<label>
+				Количество этикеток
+				<input type="number" name="quantity"
+					min="1" max="2000"
+					value="{{.Values.Quantity}}" required>
+			</label>
+
+			<label>
+				Стартовый номер
+				<input type="number" name="start"
+					min="0" max="999999999"
+					value="{{.Values.Start}}" required>
+			</label>
+		</div>
+
+		<button type="submit">Print</button>
+	</form>
+
+	<div class="hint">
+		Содержимое QR:
+		<code>материал без дефисов + YYYYMMDD + порядковый номер</code>.<br>
+		Например: <code>BN9413828G20261217001</code>.<br>
+		На этикетке номер материала отображается в исходном виде, а дата —
+		в формате <code>YYYY-MM-DD</code>.
+	</div>
+</main>
+</body>
+</html>
